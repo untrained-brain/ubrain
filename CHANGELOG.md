@@ -5,6 +5,40 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.59.0.dev1 -- memory that lasts: two stores and a night that consolidates (2026-11-29)
+
+**The whole brain now remembers rare things for weeks.** Before, a situation met a few times was forgotten by the next
+night, because the night summed every decision into one store and frequent situations buried rare ones. Memory now
+has two stores, as in the brain:
+
+- **The hippocampus keeps each episode as its own entry**, readable for about two months (natural forgetting, one in
+  56 entries a night). Repeating an episode refreshes it.
+- **Each night its rewarded episodes are replayed into the cortex**, whose long-term store is now a large sparse code
+  (16 times the key's width, 5% active) learned by plain Hebbian writes and scaled down slowly each night. No
+  error signal is needed: the expansion keeps rare and frequent memories from crowding each other.
+- **A contradicted memory is rewritten**: when the same episode ends differently, the old entry is replaced, so
+  the night no longer replays a rule the world has dropped.
+- **Memory defers when it knows only bad options**: if every act it remembers for a situation failed, the habit
+  system and exploration act instead of the least bad.
+
+Measured on the whole brain against 0.58 (100 lives): rare situations recalled 1 to 12 nights later at 0.55-0.64
+against 0.30-0.35 (chance 0.25); reward just after the rules change 0.85 against 0.73; frequent situations and a
+stable world unchanged. After a hippocampal lesion the cortex alone still answers, more so the older the memory
+(remote memory is the cortex's, as in retrograde amnesia).
+
+- **Saved brains load.** A whole brain saved by 0.58 or earlier takes the two stores on load: its hippocampal entries
+  start empty (episodes from here on) and its old long-term vector, which cannot become the new store's synapses, is
+  dropped at the first night. Everything else it learned is kept.
+- **New parameters** of `hippocampus.episodic_control` (the whole brain sets them): `items`, `E`, `f`, `night_eta`,
+  `night_rho`, `night_h`, `night_sigma`, `g_h`, `beta`; of `cortex.store`: `gamma_L` (its per-tick decay; the whole
+  sets 1.0, the decay happening at night). With `items` off, memory is exactly as before.
+- **The amygdala stays in the brain; its test waits for a body.** With two stores, the amygdala no longer changes
+  which act is chosen in the 0.58 test, where "important" was a number attached to a situation. It made no
+  difference at delays of up to 28 nights either. Emotion belongs to a brain with a body: the amygdala's next test is
+  fear learning and its extinction on body signals (pain, food, a push), once the brain has them. Until then it is
+  installed (it still strengthens the memory of intense outcomes) but not certified.
+
+
 ## 0.58.0.dev1 -- the whole brain rebuilt from the ground, and an amygdala (2026-11-28)
 
 **The whole brain now holds only organs that pass every test in the whole.** Each organ was tested by its own
