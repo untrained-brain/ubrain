@@ -5,6 +5,22 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.62.0.dev1 -- the working-memory buffer can write every item; the prepared race is exact when it has nothing to prepare (2026-11-30)
+
+Nothing changes in the whole brain `Brain()`: neither part below is in its anatomy yet. They are the first steps to
+bringing working memory and the cerebellum's prediction back into it.
+
+- **`prefrontal.buffer` has a `write_floor`.** A write's strength is `write_floor + (1 - write_floor) * gate`, so `0`
+  (the default) is the buffer as before: only what the novelty gate passes is written. `1` writes every item alike.
+  Its law was measured in the research engine on this buffer: what it holds is predicted within a hundredth, down to
+  small codes. On the per-tick clock with a write floor, the buffer now refuses too few slots, where a reused slot's
+  old item would outweigh the new one.
+- **The striatum's prepared race with no prediction is now the plain race exactly.** Before, wiring `predicted`
+  changed every choice's random draws even when there was nothing to prepare. Now a brain with the input wired but
+  no prediction acts exactly as one without it, and the reaction time it reports there is drawn from the race's
+  own law without touching the choices' random stream. A buffer saved before 0.62 loads as the gated buffer it was.
+
+
 ## 0.61.0.dev1 -- lesion one part of a region (2026-11-30)
 
 **You can now silence one part of a region, not only the whole region.** `Brain.mute("<region>:<part>")` works like

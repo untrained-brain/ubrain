@@ -1422,25 +1422,25 @@ wheels = [
 
 [[package]]
 name = "ubrain"
-version = "0.61.0.dev1"
+version = "0.62.0.dev1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/3c/8186a94fd164de81d721d9e7b095c34c47565db838b9a6afffec0f46ca94/ubrain-0.61.0.dev1-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:e8798c3ac35a8e98fbcbd63829136f29c0688e158acaa6f111e0aa2a292ba3ff", size = 3589302, upload_time = "2026-11-30T04:50:31.762Z" },
-    { url = "https://files.pythonhosted.org/packages/b5/23/68c3c4143257f3dda926dbf9f74a02f8da7c4d1cd18a597b4823f6beccfe/ubrain-0.61.0.dev1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:98d02a5d1a59b35df433c804d2ba315e02796e29961e0bdda9bf4595cf3faccd", size = 3494461, upload_time = "2026-11-30T04:50:33.788Z" },
-    { url = "https://files.pythonhosted.org/packages/23/bc/8d0264344bf6d3933e8f6dd65991071dd19516f024e0a0438938309b16a6/ubrain-0.61.0.dev1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b08e0d99d7d0efb7e7e83fd4a536ec15d2b00d76540a91b18ee22715013517a7", size = 23502392, upload_time = "2026-11-30T04:50:37.602Z" },
-    { url = "https://files.pythonhosted.org/packages/df/ba/7fd618f1ce15d900b1b61899ca37edff77646dbcda3cc46d7bb26040f3a1/ubrain-0.61.0.dev1-cp311-cp311-win_amd64.whl", hash = "sha256:4acedce03d7b21e74846934d2bfa3fb7ec21b4886310626249b4f8992c57afb1", size = 3069993, upload_time = "2026-11-30T04:50:40.328Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/0b/66cb0523ababf0bcfc5de153243c035cd5a1643ed2c6715581f0a9ddd54b/ubrain-0.61.0.dev1-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:ce813d28dff6a10296e4a512ebef6a39ec57b2cc67a8fb416e9bb4bafba611f0", size = 3618253, upload_time = "2026-11-30T04:50:42.358Z" },
-    { url = "https://files.pythonhosted.org/packages/50/b8/c969e3c3cdd614b9fd55b218a78f52fff07b086e637d565f70cb36c9651b/ubrain-0.61.0.dev1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:d4e80b0c294e5bc1904a43f0f22f7bea03886d1d07ab38e99b3ebd8f2d249f0c", size = 3538013, upload_time = "2026-11-30T04:50:44.851Z" },
-    { url = "https://files.pythonhosted.org/packages/51/18/00c0257dede646c2a82c18a8de9a8613e56ca73582b15febcea9f70ee0d9/ubrain-0.61.0.dev1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:34a68eaefb6a97afdbec86157bb8f8c8cd11380f53e34af036fed5cee8088b0e", size = 23760364, upload_time = "2026-11-30T04:50:53.8Z" },
-    { url = "https://files.pythonhosted.org/packages/29/4b/5257b08eb87c5863e6827ade40a3aea80ebd395cffc4e5e2c31757ad85f7/ubrain-0.61.0.dev1-cp312-cp312-win_amd64.whl", hash = "sha256:6e4ba6a69ecd20f55cdab5509971eeb515504de5588c18ef4d26c513a31298a3", size = 2962838, upload_time = "2026-11-30T04:50:57.089Z" },
-    { url = "https://files.pythonhosted.org/packages/48/eb/2b05a8b83b999ed53acc0a5eded471082bc4c926fb0edf63e805c2b9c2a6/ubrain-0.61.0.dev1-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:cd612debb6cf22b04ca021603ac9f48258d5a754e6c4706ac9da351530c08f22", size = 3584663, upload_time = "2026-11-30T04:50:59.214Z" },
-    { url = "https://files.pythonhosted.org/packages/79/58/5950b53de7b6c60dd286e0b765f110400b6e912059d2fc031890886bea02/ubrain-0.61.0.dev1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:1aa2e45ed057aaf8510735fa7a4be1f7a2e8aff65dc40628ebcb66c27a4ac8f7", size = 3495685, upload_time = "2026-11-30T04:51:01.849Z" },
-    { url = "https://files.pythonhosted.org/packages/36/e0/2731f9295ce794dc0d05c032f247589f1518748641efb4b6c1c8fa4425a0/ubrain-0.61.0.dev1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1b51c304978b45c8cc0cd1f3529397921b4e867ed118be95bcb2a3a030bd9875", size = 23426399, upload_time = "2026-11-30T04:51:11.526Z" },
-    { url = "https://files.pythonhosted.org/packages/39/c9/b773d6f6da75e5e9eda6934bc51770d44c828cab4af83a8db758356d704a/ubrain-0.61.0.dev1-cp313-cp313-win_amd64.whl", hash = "sha256:e8059af74fc91deab4b764be309cb8f5909f1ea8ceeb97c44fe944a44e30c834", size = 2925431, upload_time = "2026-11-30T04:51:14.615Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/c3/72ac8451226650e0287ca59a84a8e7c87489d43d84647500028c424f3839/ubrain-0.62.0.dev1-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:8e4fc761b0dc1df14121fbbd282872237a4c3ab9e0dfa9c459f029ce5d48077b", size = 3592609, upload_time = "2026-11-30T08:42:41.196Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/98/53aba5f3497a9fe113d2680812a403963f4963903d910f1113e9a9c5755f/ubrain-0.62.0.dev1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:a30aad35c6cd79e1191e6a688968fb5cdf8d24c957fa9285f3b9ad8d35862e94", size = 3497482, upload_time = "2026-11-30T08:42:43.445Z" },
+    { url = "https://files.pythonhosted.org/packages/11/e4/4b853cf2a627824975a43a8af05090c00f19ab5cd1688dbc11aa4a555626/ubrain-0.62.0.dev1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8edca98d34f24766897de4ff582ea710ffb68944416f06314ee41e8ac1e99af0", size = 23538605, upload_time = "2026-11-30T08:42:47.383Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/ae/1388e54fc1eeab22df06cecca08a11409d8730fe4a2c824f31d61c2992f6/ubrain-0.62.0.dev1-cp311-cp311-win_amd64.whl", hash = "sha256:8f32ac1a97cef7f85653ebb64dbfc0c8a0c4cafc23b25343e8e1dccaf104f146", size = 3072480, upload_time = "2026-11-30T08:42:50.462Z" },
+    { url = "https://files.pythonhosted.org/packages/03/48/973b6edee2c0d89c5c2688594dbe581b7f0fcb4505fe49bfaab446642e3e/ubrain-0.62.0.dev1-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:8b238814ae9b7631d3b09545f26e0295434eb397b52b83b1aa13a4105971fbf9", size = 3621513, upload_time = "2026-11-30T08:42:52.534Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/89/77ecb6f886c62766e2859f465b319d13c0fc2aac35a68884b6621dcac1fe/ubrain-0.62.0.dev1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:685fea1ccdbec9135039b53af67074bec28aae7624f4d7fd94b00ec52c243df3", size = 3540614, upload_time = "2026-11-30T08:42:54.668Z" },
+    { url = "https://files.pythonhosted.org/packages/81/ed/564af97430dba7ab7578be6f1addf8fb46e925ae45efa4a69b45dee806a5/ubrain-0.62.0.dev1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d8377e5e077c6d767ede754addafe42760d7b1fad70051eb75f9b8af466ecfb1", size = 23798615, upload_time = "2026-11-30T08:43:03.963Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/c9/b4e49939294b6894d7d14fb56d9f69f71f31c41dcf5da8de5d79eaa95163/ubrain-0.62.0.dev1-cp312-cp312-win_amd64.whl", hash = "sha256:c4652045f830f37245e62e413698c310a6093d6cb5b788b6f1d074f46bedafea", size = 2965513, upload_time = "2026-11-30T08:43:07.092Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/c4/2706035f3477d4e1c85eaf655f933fb205858173b2e8443abbd0010dd6dd/ubrain-0.62.0.dev1-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:ba2c4b2883491134fe1c196fe136e596751ab4ec03dcd94603bfe81032dcc1a1", size = 3588013, upload_time = "2026-11-30T08:43:09.71Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/75/453eb3aa77207e67032b9327fe66dbcb515f92d53a42f16182bdeeb49cf5/ubrain-0.62.0.dev1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:f706b3d1d221f6d2069c1e4286f9f0b0beb087ce02a21350ba804267f72e3b6b", size = 3498380, upload_time = "2026-11-30T08:43:12.01Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/cb/645fc8bf4a6512e1f20c1e44253c630627a6e1eeda9ac11afca891e22261/ubrain-0.62.0.dev1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4d29aa3fc9dc3ca62340223bd69091f8b2f8ac3a64dbef78635f491a18dea307", size = 23465123, upload_time = "2026-11-30T08:43:21.95Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/66/eb42927ca9b6c49d15a9a90319aae6561911888681c6c7014a8433277bfc/ubrain-0.62.0.dev1-cp313-cp313-win_amd64.whl", hash = "sha256:37051584d096dee6234c8965671288c1f46f79587186bdcaefa1e35499ce28a4", size = 2928014, upload_time = "2026-11-30T08:43:24.857Z" },
 ]
 
 [package.optional-dependencies]
@@ -1478,9 +1478,9 @@ vision = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ubrain", specifier = "==0.61.0.dev1" },
-    { name = "ubrain", extras = ["plot"], marker = "extra == 'plot'", specifier = "==0.61.0.dev1" },
-    { name = "ubrain", extras = ["video"], marker = "extra == 'video'", specifier = "==0.61.0.dev1" },
-    { name = "ubrain", extras = ["vision"], marker = "extra == 'vision'", specifier = "==0.61.0.dev1" },
+    { name = "ubrain", specifier = "==0.62.0.dev1" },
+    { name = "ubrain", extras = ["plot"], marker = "extra == 'plot'", specifier = "==0.62.0.dev1" },
+    { name = "ubrain", extras = ["video"], marker = "extra == 'video'", specifier = "==0.62.0.dev1" },
+    { name = "ubrain", extras = ["vision"], marker = "extra == 'vision'", specifier = "==0.62.0.dev1" },
 ]
 provides-extras = ["vision", "video", "plot"]
