@@ -5,6 +5,22 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.61.0.dev1 -- lesion one part of a region (2026-11-30)
+
+**You can now silence one part of a region, not only the whole region.** `Brain.mute("<region>:<part>")` works like
+muting a region: the part still runs and learns, and what it contributes reads as absent. `on=False` restores it,
+and a saved brain keeps its lesions. A region lists the parts it allows in `RegionSpec.parts`. The hippocampus has two:
+
+- `hippocampus.episodic_control:items` -- the episode store's daytime vote (the brain's memory of single episodes);
+- `hippocampus.episodic_control:replay` -- the night's replay of those episodes into the cortex.
+
+```python
+b.mute("hippocampus.episodic_control:replay")   # sleep still passes, but nothing is copied into the cortex
+```
+
+Nothing changes for a brain with no part muted.
+
+
 ## 0.60.0.dev1 -- the rewrite of a contradicted memory, measured (2026-11-30)
 
 **No change in behaviour; the rule behind 0.59's rewrite now has a measured law.** When the same episode ends
