@@ -5,6 +5,24 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.60.0.dev1 -- the rewrite of a contradicted memory, measured (2026-11-30)
+
+**No change in behaviour; the rule behind 0.59's rewrite now has a measured law.** When the same episode ends
+differently, the hippocampus replaces the old entry (0.59). That rule is now one shared part, used by the whole brain
+and by the research engine, and its consequences were predicted and then measured after every rule of a world
+changed:
+
+- **The intact brain follows a recently learned rule's change within a night.** Without the rewrite it took two and a
+  half to four weeks wherever it had made errors before the change: those failed entries stayed and voted against
+  the new choice.
+- **A long-held rule is harder to drop.** A rule held for 150 nights keeps the brain on the old choice for about a week
+  even with the rewrite, because the cortex has learned it.
+- **The cortex alone (no hippocampus) keeps an old rule three to four weeks.** Without the rewrite it keeps it longer
+  than the five weeks tested.
+
+Everything you saved with 0.59 loads unchanged: the state format did not change.
+
+
 ## 0.59.0.dev1 -- memory that lasts: two stores and a night that consolidates (2026-11-29)
 
 **The whole brain now remembers rare things for weeks.** Before, a situation met a few times was forgotten by the next
