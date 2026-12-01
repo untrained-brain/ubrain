@@ -5,6 +5,27 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.63.0.dev1 -- a saved brain takes new organs on load; a loaded brain never shares a sense (2026-12-01)
+
+**The whole brain `Brain()` is unchanged: it acts exactly as in 0.62.** A profile with working memory
+(`prefrontal.buffer`) and the cerebellum's forward model (`cerebellum.forward`) ships as `whole_history`. That brain
+acts faster on the structured stretches of a repeating sequence than on random ones, as people do in the serial
+reaction time task, including sequences where only the last two items tell what comes next. It is not served as the
+whole yet: where the next situation cannot be predicted, its prepared acts cost the long-term memory that the whole's
+checks require. It will be served once that is repaired.
+
+- **The act's time.** In `whole_history`, `control.handover` reports `rt`, the act's reaction time, for whichever
+  region acted. Memory's acts are timed on the same prepared start levels as habit's.
+- **A saved whole brain takes this release's anatomy both ways when you load it.** Since 0.58, regions a release no
+  longer builds are dropped. Now the regions a release adds are born on load, at their profile's settings. Every
+  kept region continues exactly as it was saved, the wires are this release's, and the lineage lists what was added
+  (`brain.lineage[-1]["added"]`). One file always grows the same new regions. So a brain saved now will take the
+  organs later releases add, everything it learned intact.
+- **`Brain.load(path, codecs={...: other_brain.codecs[...]})` no longer shares the other brain's sense.** Given a
+  living brain's sense, the load takes only its frozen codec and rebuilds the sense's learned set-point from the
+  file, so the original living on can never move the loaded brain's codes.
+
+
 ## 0.62.0.dev1 -- the working-memory buffer can write every item; the prepared race is exact when it has nothing to prepare (2026-11-30)
 
 Nothing changes in the whole brain `Brain()`: neither part below is in its anatomy yet. They are the first steps to
