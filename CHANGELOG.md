@@ -5,6 +5,25 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.64.0.dev1 -- the whole brain has working memory and the cerebellum's prediction again (2026-12-02)
+
+**The whole brain `Brain()` now holds the prefrontal buffer and the cerebellum's forward model** (0.63's
+`whole_history`). It acts faster on the structured stretches of a repeating sequence than on random ones, as people do
+in the serial reaction time task, and it keeps the long-term memory the whole's checks require.
+
+- **A prediction times the act; it does not choose it.** With `basal_ganglia.striatum.predicted` wired, the striatum's
+  choice is the plain Go race on the evidence, `a ~ q / sum q`, exactly the draw an unwired striatum makes, and the
+  act's time is `(theta - log p_a) / sum q`, where `p_a` is the start level the prediction set for that act. The
+  expected act comes out fast, the unexpected one slow, and no act is chosen because it was expected. In 0.63 the
+  prediction also moved the choice, and where the next situation was not predictable that cost the cortex's remote
+  memory; that is gone. The part is `ubrain.promoted.prept.timed`, released from the research engine with its laws
+  measured there.
+- **`whole_history` is now an alias of `whole`** (the same anatomy under its old name).
+- **A brain saved under 0.63 or earlier takes the two organs on load.** They are born at their profile's settings,
+  everything it learned is kept, and `brain.lineage[-1]["added"]` names them. The observables `surprise` and `held`
+  are carried again; `novel` (the salience gate) is still not in the whole.
+
+
 ## 0.63.0.dev1 -- a saved brain takes new organs on load; a loaded brain never shares a sense (2026-12-01)
 
 **The whole brain `Brain()` is unchanged: it acts exactly as in 0.62.** A profile with working memory
