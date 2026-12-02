@@ -5,6 +5,29 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.65.0.dev1 -- memory learns from an outcome that comes after several steps (2026-12-02)
+
+**The whole brain's episodic memory now learns when the outcome arrives some ticks after the act.** Until 0.64 its
+item store wrote a memory only when exactly one decision preceded the outcome, so in any world where the act is
+followed by waiting, a delay or other steps before the reward, memory never wrote and never acted.
+
+- **Every recent step is credited, the nearest most.** When an outcome arrives, each of the latest decisions still
+  within the window gets its own memory, weighted `elig_lambda ** age` (age 0 the last decision before the outcome),
+  while that weight is at least `elig_eps`. The defaults, `elig_lambda = 0.5` and `elig_eps = 0.05`, credit the last
+  five decisions. Both are parameters of `hippocampus.episodic_control` in a profile.
+- **Crediting only the last step would have been wrong.** If the decisive act is followed by a neutral step (a wait, a
+  fixation), the last step alone would get the credit and the decisive act none: a superstition on the waiting step.
+  The window credits the act wherever it lies inside it. The law was measured in the research engine against that
+  rule, against writing nothing and against writing the whole episode as one memory (which merges different episodes
+  once they share most of their steps).
+- **One limit is known:** a later outcome of the opposite sign rewrites a memory of the same step whatever their
+  weights, so a weak, distant credit can erase a strong, recent one. It is open.
+- **Where one decision precedes the outcome nothing changes,** bit for bit. A brain saved by 0.64 or earlier loads
+  with the defaults.
+- `ubrain.hubs`: every input of the striatum declares the rule it enters under (what it chooses, times, teaches,
+  modulates or gates), held by tests; it changes no behaviour.
+
+
 ## 0.64.0.dev1 -- the whole brain has working memory and the cerebellum's prediction again (2026-12-02)
 
 **The whole brain `Brain()` now holds the prefrontal buffer and the cerebellum's forward model** (0.63's
