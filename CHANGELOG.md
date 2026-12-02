@@ -5,6 +5,24 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.66.0.dev1 -- the whole brain's main path through the cortex (2026-12-02)
+
+**The whole brain `Brain()` acts exactly as in 0.65, tick for tick.** What changed is where things sit, so that later
+releases can give organs their contents without rewiring the brain:
+
+- **The present now reaches every reader through the cortex.** Two new regions, `cortex.sensory` and
+  `cortex.association`, sit between the thalamic relay and everything that reads the present situation (the
+  striatum, episodic memory, the prefrontal buffer, the supervisor, the cerebellum's forward model). For now each
+  passes its input on unchanged; their learning comes with the senses' upbringing.
+- **The outcome passes through the hypothalamus.** `hypothalamus.drives` hands the world's reward to the striatum and
+  to memory unchanged. When a body gives the brain an inner state (hunger, thirst), this is where the reward is
+  computed from it.
+- **The motor end has three gates:** `stop`, `freeze` and `asleep` on `motor.spontaneous`. While one is set, no act is
+  released, neither the chosen one nor a spontaneous one. Nothing is wired to them yet.
+- A brain saved by 0.65 or earlier takes the three stages on load (`brain.lineage[-1]["added"]` names them); what it
+  learned is kept.
+
+
 ## 0.65.0.dev1 -- memory learns from an outcome that comes after several steps (2026-12-02)
 
 **The whole brain's episodic memory now learns when the outcome arrives some ticks after the act.** Until 0.64 its
