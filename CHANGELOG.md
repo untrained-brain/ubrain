@@ -5,6 +5,32 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.67.0.dev1 -- a brain acts in a world of one situation (2026-12-10)
+
+**A whole brain now acts, tick after tick, on one repeated, unchanging situation, whichever way its sense was
+attached.** Until 0.66, `Brain().attach("sense", codec=...)` with a bare codec lost the sense's code from the second
+tick of a one-situation world (a bandit, an operant chamber with one lever): the sense's set-point became that
+situation, the situation's deviation from it was nothing, and the brain saw a zero code (no act on most ticks). A
+`Sense` fitted on one item had the same fault (its code was 0/0).
+
+- **An input at the set-point is coded as the set-point's own direction.** A code is the input's deviation from the
+  sense's set-point, set to unit length; an input within the floor of the set-point (its deviation no longer than a
+  tenth of its own length, the floor the critical period already uses for news) has no direction of its own, and the
+  brain now gives it the set-point's (`ubrain.codecs.centred`). The first view of a thing passes raw, as before, and
+  every later view of the only thing in the world is coded the same.
+- **What else moves.** Every input farther than the floor is coded bit for bit as in 0.66. In a varied world the only
+  change is where the first thing repeats before a second thing has arrived (a tick or two at a life's start); those
+  ticks now carry a code where 0.66 had none, so a life's later ticks differ from 0.66's in value but not in law: the
+  organ checks and milestones were re-run on this version and pass as before. Recognition (habituation) of the
+  repeated thing keeps working: it is the same entry of the brain's record at every view.
+- **Brain after brain in one process keeps memory flat.** The fixed random matrices a brain rebuilds from its seeds
+  (the dentate's projection, the cortex's expansion) were cached for the process without limit, about 32 MB for
+  every new brain (30-37 GB a process over 2000 brains). The cache now keeps the 16 most recently used; a matrix
+  rebuilt after eviction is the same bit for bit, so no brain acts differently.
+- This version also carries the time base (`Brain(dt=...)`), acting as a rate, memory in real time and the default
+  chamber, all bit-identical at the default tick (their own notes in the source history).
+
+
 ## 0.66.0.dev1 -- the whole brain's main path through the cortex (2026-12-02)
 
 **The whole brain `Brain()` acts exactly as in 0.65, tick for tick.** What changed is where things sit, so that later

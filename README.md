@@ -7,17 +7,33 @@ learned from reward, a cerebellum that learns its body, and nights that consolid
 pre-training, no gradient descent, no dataset. Plug in any trained AI model (CLIP, a language
 model) as its senses, and any body (a simulated humanoid robot, a game) as its interface.
 
+The theory behind it, region by region along the path from the senses to the body, is in the book
+*The Untrained Brain, Volume 1: Brain Architecture* ([Leanpub](https://leanpub.com/untrainedbrain1)).
+
 ## Install
 
 ```bash
-uv add "ubrain==0.66.0.dev1"
-# or with pip:  pip install "ubrain==0.66.0.dev1"      (or: pip install --pre ubrain)
+uv add "ubrain==0.67.0.dev1"
+# or with pip:  pip install "ubrain==0.67.0.dev1"      (or: pip install --pre ubrain)
 ```
 
 Compiled wheels for Windows, macOS and Linux, Python 3.11-3.13; numpy is the only dependency.
 Every version is a pre-release until 1.0, so name the version (or allow pre-releases). Extras, each
 only when you ask for it: `ubrain[vision]` (CLIP as a sense), `ubrain[video]` (MP4 recording),
 `ubrain[plot]` (matplotlib).
+
+## A brain in a body, in three lines
+
+```python
+import ubrain
+
+brain = ubrain.Brain()                       # one whole brain
+print(brain.live("FR1", minutes=30))         # it lives in the default body and goes through a published protocol
+```
+
+The default body is a virtual operant chamber with a small animal body inside: levers, lit holes, a food magazine,
+water, tones, hunger and thirst (PREVIEW). `ubrain.protocols.available()` lists the protocols, each with the published
+procedure it follows. The brain takes the body's senses, acts and tick by itself.
 
 ## A brain that learns, in ten lines
 
@@ -113,7 +129,7 @@ one thing changed), and a check -- its last line is `CHECK PASS` or `CHECK FAIL`
 "The body" is the robot, set up once from this repository: `cd bodies/mujoco && uv sync` (MuJoCo, the
 G1, a photo gallery). The robot examples take `--viewer` to watch in real time. The wheels are also in
 this repository's `wheels/` folder, for a machine without PyPI access
-(`pip install ubrain==0.66.0.dev1 --find-links /path/to/ubrain/wheels`).
+(`pip install ubrain==0.67.0.dev1 --find-links /path/to/ubrain/wheels`).
 
 ## The manual
 
@@ -135,7 +151,7 @@ you run it what the brain will do with your model's codes: a certificate (`ubrai
 
 ## Status and licence
 
-Pre-release (0.66.0.dev1). The API may still change between versions; the [changelog](CHANGELOG.md)
+Pre-release (0.67.0.dev1). The API may still change between versions; the [changelog](CHANGELOG.md)
 says what changed and how to use it.
 
 Copyright 2026 Hong Jeong. The examples, documentation and profiles are under the Apache License 2.0
