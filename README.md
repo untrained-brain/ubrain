@@ -147,7 +147,7 @@ The Untrained Brain Series covers ubrain at four depths, with one book for each:
 |---|---|---|---|
 | 1 | *Brain Architecture* | the theory: what each part of the brain computes and why, region by region along the path from the senses to the body | [Leanpub](https://leanpub.com/untrainedbrain1) |
 | 2 | *The Design of ubrain* | how the parts form a working brain: the organs as built, the brain as a whole, its certification, and Nuri, a brain living on it | in preparation |
-| 3 | *The Untrained Brain Interface: A Programming Guide* | how to program ubrain, from a first brain to senses, bodies and saved brains | [Leanpub](https://leanpub.com/untrainedbrain3) |
+| 3 | *A Programming Guide* | how to program ubrain, from a first brain to senses, bodies and saved brains | [Leanpub](https://leanpub.com/untrainedbrain3) |
 | 4 | *A Textbook on How the Brain Is Built and Why It Works* | a fourteen-week course on the brain's architecture, with exercises run on ubrain | in preparation |
 
 Each volume is released in versions as it grows, and the links here follow each release.
