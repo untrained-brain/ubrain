@@ -5,6 +5,18 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.68.0.dev1 -- describe() says what a sense takes; the four books (2026-12-12)
+
+- **The README now introduces the four books of the Untrained Brain Series** (section *The books*): Volume 1
+  *Brain Architecture* (the theory, on Leanpub), Volume 2 *The Design of ubrain*, Volume 3 the programming guide and
+  Volume 4 the textbook, each linked as it is released.
+
+- **`describe()["classes"]["sense"]["type"]` now names what `attach("sense", ..., codec=...)` accepts**: a frozen
+  codec (a model with `encode(items)`), bare or fitted as a `Sense`; the brain maps a bare codec's codes onto its own
+  inside. Until 0.67 the row still said a fitted codec only ("raw codes: not in this release"), though 0.67 attached
+  a bare codec. Nothing a brain does changes: only the description (FB-0240).
+
+
 ## 0.67.0.dev1 -- a brain acts in a world of one situation (2026-12-10)
 
 **A whole brain now acts, tick after tick, on one repeated, unchanging situation, whichever way its sense was

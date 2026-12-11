@@ -7,8 +7,9 @@ learned from reward, a cerebellum that learns its body, and nights that consolid
 pre-training, no gradient descent, no dataset. Plug in any trained AI model (CLIP, a language
 model) as its senses, and any body (a simulated humanoid robot, a game) as its interface.
 
-The theory behind it, region by region along the path from the senses to the body, is in the book
-*The Untrained Brain, Volume 1: Brain Architecture* ([Leanpub](https://leanpub.com/untrainedbrain1)).
+The theory behind it is presented region by region along the path from the senses to the body in
+*The Untrained Brain, Volume 1: Brain Architecture* ([Leanpub](https://leanpub.com/untrainedbrain1)), the first of
+the four books in the series (see [The books](#the-books)).
 
 ## Install
 
@@ -137,6 +138,19 @@ this repository's `wheels/` folder, for a machine without PyPI access
 - [Using ubrain in your own code](https://github.com/untrained-brain/ubrain/blob/main/docs/using.md): write your own
 - [Concepts](https://github.com/untrained-brain/ubrain/blob/main/docs/concepts.md): the brain's parts, senses, bodies and certificates
 - [What's new](https://github.com/untrained-brain/ubrain/blob/main/CHANGELOG.md): each version, and how to use it
+
+## The books
+
+The Untrained Brain Series covers ubrain at four depths, with one book for each:
+
+| Volume | Title | What it covers | Where |
+|---|---|---|---|
+| 1 | *Brain Architecture* | the theory: what each part of the brain computes and why, region by region along the path from the senses to the body | [Leanpub](https://leanpub.com/untrainedbrain1) |
+| 2 | *The Design of ubrain* | how the parts form a working brain: the organs as built, the brain as a whole, its certification, and Nuri, a brain living on it | in preparation |
+| 3 | *The Untrained Brain Interface: A Programming Guide* | how to program ubrain, from a first brain to senses, bodies and saved brains | in preparation |
+| 4 | *A Textbook on How the Brain Is Built and Why It Works* | a fourteen-week course on the brain's architecture, with exercises run on ubrain | in preparation |
+
+Each volume is released in versions as it grows, and the links here follow each release.
 
 ## What is inside
 
