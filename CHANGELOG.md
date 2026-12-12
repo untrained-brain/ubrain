@@ -5,6 +5,23 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.69.0.dev1 -- one brain deciding for many entities (2026-12-12)
+
+**A whole brain now serves many entities in turn** (symbols, units, objects, speakers): `attach("entity", n=...)`
+names, on each tick, the entity that tick decides for, and the reward on that tick is the outcome of THAT entity's
+last act. Until 0.68 a reward always credited the previous tick's act, so one brain interleaving 16 entities learned
+at chance (0.49); with the stream it learns as one brain per entity would (1.00 on the same world; FB-0256, FB-0018).
+
+- Every pending credit is kept per entity: the striatum's tags and its decision awaiting the act taken, episodic
+  control's fading trace, gate and predicted votes. What is learned (the values, the store) stays shared, so what one
+  entity teaches reaches the others through the code.
+- The act released on a tick reaches its learners on the next tick, which is another entity's: each arriving act is
+  kept for the entity it was released for.
+- With one entity, or no `entity` stream, the brain acts exactly as before (tested); a brain with no stream saves
+  and loads as before. The per-entity maps are exact memory, listed in `structures.py` with their neural replacement.
+- Not yet: the act taken from outside (`taken`, N.3b), full-information rewards, the committed choice.
+
+
 ## 0.68.0.dev1 -- describe() says what a sense takes; the four books (2026-12-12)
 
 - **The README now introduces the four books of the Untrained Brain Series** (section *The books*): Volume 1
