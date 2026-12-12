@@ -5,6 +5,19 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.70.0.dev1 -- a committed choice, and an outcome for every action (2026-12-12)
+
+- **Hold the act you chose.** `player` and every profile with a striatum take `hold = true`: for each entity
+  the striatum keeps the act it last took unless another act's value beats it by `cost` plus `z` standard errors of
+  the difference. Without it the striatum may switch on every tick when its values are close, and a body that pays to
+  switch (a trade, a gait change) pays every time.
+- **How sure the values are.** `learning = "count"` (table striatum) learns each value as a sample mean, capped at
+  `n_max` outcomes, so its standard error shrinks with evidence; the default rule keeps its constant rate. The new
+  output port `uncertainty` gives the standard error per action.
+- **An outcome for every action.** A reward may be a vector with one entry per action: each value learns from its own
+  entry (a body that can see what every act would have paid, as a market can). A wrong width is refused.
+- Nothing changes for a brain that sets none of these: its state and its acts are as before.
+
 ## 0.69.0.dev1 -- one brain deciding for many entities (2026-12-12)
 
 **A whole brain now serves many entities in turn** (symbols, units, objects, speakers): `attach("entity", n=...)`
