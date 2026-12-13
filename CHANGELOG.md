@@ -5,6 +5,30 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.71.0.dev1 -- temperament at birth, and the whole brain's outcome for every action (2026-12-13)
+
+- **Set a brain's temperament.** `Brain(temperament={"basal_ganglia.striatum.hold": True,
+  "basal_ganglia.striatum.z": 1.0, "basal_ganglia.striatum.cost": 0.05})` gives the default anatomy a committed
+  choice without writing a wiring. Only the listed knobs are accepted, each in its range; the temperament is kept
+  in the saved state. A brain built from an explicit wiring sets these in the wiring instead.
+- **A reward may carry one outcome per action on any brain.** Send a list with one value in [0, 1] for every
+  action; the striatum learns every entry, episodic control the entry of the act it took. A scalar reward works as
+  before.
+- **A held act is the whole brain's act (preview).** When the striatum holds its act for an entity, the hand-over
+  releases that act even if episodic memory proposes another; memory still chooses an entity's first act. A brain
+  without a hold is unchanged.
+- **Evidence on a situation code (preview).** `learning = "count"` now works when the striatum reads a code: each
+  action's value is fitted by recursive least squares, so its standard error at a situation shrinks with the
+  evidence along that situation's direction. `prior` sets the starting information; `n_max` caps the memory by
+  forgetting only along directions that new outcomes reach. On one-hot codes it is the table's count law.
+- **The datasheet states the hold** (FB-0018, FB-0019, FB-0041): the switch rule, the standard error it uses, and what bounds the switches on equal values (a logarithmic count, a constant rate, or the alpha bound).
+- **Spend the switch threshold (preview).** `alpha` (with `hold = true`) raises the threshold at an entity's n-th
+  decision to the normal quantile of alpha / n. When situations change between decisions, a fixed `z` keeps
+  switching at a steady rate however much evidence there is; with `alpha` the expected number of needless switches
+  over a run stays below alpha times the log of its length, while a real advantage is still taken up. The
+  temperament accepts `learning`, `n_max` and `alpha`.
+
+
 ## 0.70.0.dev1 -- a committed choice, and an outcome for every action (2026-12-12)
 
 - **Hold the act you chose.** `player` and every profile with a striatum take `hold = true`: for each entity
