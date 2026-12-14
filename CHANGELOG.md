@@ -5,6 +5,24 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.72.0.dev1 -- organs as classes, circuits as templates (2026-12-15)
+
+Every brain behaves exactly as on 0.71: the whole test suite reproduces a recorded run of 0.71 tick for tick, and
+saved brains load and continue unchanged.
+
+- **Every organ is a class** in its own module under `ubrain.organs` (an `Organ`: its ports, the laws that
+  certify it, `make`, `step`, `reset`). `ubrain.regions` keeps the registry and every old name.
+- **Saved brains name their parts by stable ids**, not by the file their code lives in, so code can move
+  without breaking a saved brain.
+- **Each wire's timing is declared** (`ubrain.timing`): same tick or next tick.
+- **`Brain.tick_many(events)`** runs many events in one call, exactly as ticking them one by one.
+- **The night finds its organs by role, one night per circuit.** Organs declare their part in the night; a brain
+  with two long-term stores runs a night in each, and `recall_episode(..., circuit=)` names the one to read.
+- **Circuits (preview).** A wiring can define a circuit once and place tagged copies of it (`"@left"`,
+  `"@right"`); they compile to ordinary instances (`kind@tag`). `Brain.mute("@right")` lesions a whole circuit.
+  A brain built from a bare wiring still draws every region from one generator; pass `_generators` (one per
+  instance) when you compare lesions, as `Brain()` already does.
+
 ## 0.71.0.dev1 -- temperament at birth, and the whole brain's outcome for every action (2026-12-13)
 
 - **Set a brain's temperament.** `Brain(temperament={"basal_ganglia.striatum.hold": True,
