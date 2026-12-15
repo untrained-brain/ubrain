@@ -5,6 +5,33 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.73.0.dev1 -- the working memory reaches the act (2026-12-16)
+
+The whole brain now holds what it saw and uses it when it chooses. Before, the prefrontal buffer wrote every tick but
+nothing read it at the choice, so muting it changed no act. On delayed match-to-sample (a sample, a delay, then a
+choice that depends on the sample) the whole brain scored at chance with or without it; after 200 learning trials
+it now scores 0.62 at a 2-tick delay and 0.61 at 16, against 0.50 with the buffer muted, and 0.81 after 600.
+
+- The buffer writes when its item CHANGES (repetition suppression) and decays per write (`clock = "ring"`,
+  `gate_by = "change"`); its new `held` port carries the last `held_m` items bound to recency roles.
+- `held` is LATCHED: it emits what was held at the end of the last tick, whatever the step order, and the timing
+  table declares its wires one tick late.
+- The striatum reads it as `context`, SUPERPOSED on the present code at equal energy (`context = "sum"`,
+  `context_weight`); the supervisor's switch stays bound. Episodic control stays keyed on the present: with the
+  history in its key, stale one-shot episodes ruled after a change (the organ check's reward just after a reversal
+  fell from 0.88 to 0.14); with the history on the striatum alone it is 0.90. Binding the history instead made every
+  past make the present look new: 16 interleaved entities on a history-free task fell from 0.99 to 0.77.
+- **The hand-over arbitrates by reliability** (`arbitrate = "reliability"` in the whole profile): each situation keeps
+  a running outcome for the memory and the habit controller, and where they propose different acts the more
+  reliable one acts; memory keeps new situations and ties. Before, episodic control acted whenever it proposed,
+  so on a delayed choice it chose blind to the past (FB-0267).
+- **Order independence is tested**: every step order the declared timing allows gives bit-identical results.
+- With an `entity` stream each entity holds its own history (FB-0266).
+- Living brains migrate: a brain saved on 0.72 loads with the buffer born anew at the new settings (working memory
+  is `transient`) and the striatum's `context` retuned (`retunable`); what they learned is
+  kept, and the lineage records both (`added`, `retuned`).
+
+
 ## 0.72.0.dev1 -- organs as classes, circuits as templates (2026-12-15)
 
 Every brain behaves exactly as on 0.71: the whole test suite reproduces a recorded run of 0.71 tick for tick, and
