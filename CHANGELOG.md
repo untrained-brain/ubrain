@@ -5,6 +5,15 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.74.0.dev2 -- a saved brain from 0.73 loads (2026-12-16)
+
+0.74.0.dev1 refused some brains saved by 0.73: a brain carried from 0.72 into 0.73 took the striatum's `context`
+from the release and never stored `context_weight`, so its next save lacked it, and 0.74.0.dev1's shape check
+rejected the file. A retunable setting a file never held now takes the release's value on load, as an added one
+does; what the brain learned is kept exactly. If 0.74.0.dev1 started a fresh brain in place of yours, your saved
+file is untouched only if nothing saved over it: load it again on 0.74.0.dev2.
+
+
 ## 0.74.0.dev1 -- the brain remembers what it did (2026-12-16)
 
 The working memory now holds the brain's own acts. Each entity's buffer keeps, for every situation, the act the brain
