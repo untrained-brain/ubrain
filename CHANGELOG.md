@@ -5,6 +5,27 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.74.0.dev1 -- the brain remembers what it did (2026-12-16)
+
+The working memory now holds the brain's own acts. Each entity's buffer keeps, for every situation, the act the brain
+last took there (the efference copy of the chosen act, a tick late), and the striatum reads it with the held history.
+On delayed alternation (the act that pays is the one NOT taken last time at the same choice point) the whole brain
+was at chance on 0.73; it now learns it.
+
+- `prefrontal.buffer`: `act_memory = true`, a new `act` input (`control.handover.choice`) and a `context` output: the
+  held history plus the act last taken in the present situation, bound to its own role.
+- `basal_ganglia.striatum`: a new `recent` input, read as features ADDED to the plain ones (their sum, at unit length),
+  not in their place. The plain features (`context` = the held history, as in 0.73) carry what was learned before an
+  act was remembered in a situation; the added ones carry the act's own contingency. Feeding the act memory through
+  `context` alone (the first pilot) changed a situation's features the moment an act was remembered there, so a value
+  learned once no longer applied and a moved rule had to be learned again per remembered act: reversal fell from 0.95
+  to 0.70. Added features keep reversal at 0.95 and the one-trial milestone at its 0.73 level, with alternation learned.
+- Living brains migrate: the buffer is born anew (working memory is transient); what the striatum learned is kept.
+- Measured on the whole brain (40 lives): delayed alternation 0.65 / 0.59 at delays 2 / 16 with the buffer, 0.41 /
+  0.34 muted; delayed match +0.11 / +0.10 over muted; reversal 0.95; one-trial 0.77 on 80 lives (0.81 without the
+  act memory, a difference of one or two lives in 47).
+
+
 ## 0.73.0.dev1 -- the working memory reaches the act (2026-12-16)
 
 The whole brain now holds what it saw and uses it when it chooses. Before, the prefrontal buffer wrote every tick but
