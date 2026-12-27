@@ -5,6 +5,30 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.75.0.dev1 -- which outcome arrived, and what it is worth now (2026-12-27)
+
+A brain can now be told WHICH outcome arrived, not only how much: attach an `outcome` stream (`n` = the width of
+your outcome codes) and give the code of what was consumed beside the reward. Attaching it builds the orbitofrontal
+cortex (`orbitofrontal.ofc`, organ 21), which learns each act's outcome in each situation. A `devaluation` stream
+tells the hypothalamus what each outcome is worth now (a code `sum_k (1 - w_k) o_k`, held until set again), and the
+striatum's Go race prices each act by the current value of the outcome it predicts (the part `dms`, organ 51;
+`Brain.mute("basal_ganglia.striatum:dms")` lesions it). With nothing devalued the brain acts exactly as without the
+streams (a permanent test). Without an `outcome` stream nothing changes.
+
+A body can now say which act it actually performed: attach a `taken` stream (no `n`; its acts are the action
+stream's) and give, on the tick after an act and beside its reward, the index of the act done -- a forced trial with
+one lever out, an order filled differently, a teacher's hand. Every learner (memory, the striatum, the forward model,
+the working memory's act, the orbitofrontal cortex) and the arbiter's credit then take the reported act, through a
+new stateless region `motor.efference`, built only with the stream. None, or the brain's own act, leaves the brain
+exactly as without the stream (a permanent test). The class was named since N.3 and refused as not built.
+
+Measured in the whole brain: forced training, devaluation and an unrewarded free-choice test, 36 settings at
+100 lives each. Memory never proposes the devalued act, the price follows its formula, muting the orbitofrontal
+cortex returns the choice to chance, and with nothing devalued the brain acts as without the organ, act for act.
+Known limit: with free-choice training the effect is smaller (memory commits each situation to the first act that
+paid); a body that can offer one act at a time and report it through `taken` gives the full effect.
+
+
 ## 0.74.0.dev2 -- a saved brain from 0.73 loads (2026-12-16)
 
 0.74.0.dev1 refused some brains saved by 0.73: a brain carried from 0.72 into 0.73 took the striatum's `context`
