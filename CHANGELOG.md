@@ -5,6 +5,22 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.76.0.dev1 -- an act that has begun can be stopped (2026-12-28)
+
+Attach a `stop` stream and the brain can cancel an act it has already begun. Attaching it builds the subthalamic nucleus and the
+arkypallidal cells of the pallidum (organ 32). An act then takes 0.14 s to rise before it leaves, and a stop signal in time cancels
+it. Give a tick near 0.01 s (`Brain(dt=0.01)`). A cancelled act earns neither credit nor blame; an act that leaves is credited to
+the scene it was begun in. `Brain.mute("basal_ganglia.subthalamic")` and `Brain.mute("basal_ganglia.arkypallidal")` lesion the two parts.
+Not supported yet: a stop stream together with an `entity` stream, which is refused. Without a `stop` stream nothing changes.
+
+Measured in the whole brain, 168 new lives: failed stops go unpaid, so the value of going falls with the share of stops, and
+the rate of failed stops follows from that value; both were predicted before the run and held. Three numbers are put in by hand: the
+stopping time (95 ms, one recorded rat session), the rise, and the share of stops that never start.
+
+Two faults of 0.75 are fixed. With a body tick, a reward was credited to the situation the brain was in when the act was
+chosen, not when it was released. And a brain with a `taken` stream could not be saved.
+
+
 ## 0.75.0.dev1 -- which outcome arrived, and what it is worth now (2026-12-27)
 
 A brain can now be told WHICH outcome arrived, not only how much: attach an `outcome` stream (`n` = the width of
