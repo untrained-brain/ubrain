@@ -5,6 +5,22 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.77.0.dev1 -- many things at once are not many pieces of evidence (2026-12-29)
+
+For a brain that decides for many things in turn (an `entity` stream) and commits to a choice until the evidence is
+enough (`hold` with `learning = "count"`). Outcomes that arrive in the same round, one per entity, often move together;
+the brain counted them as independent and changed its mind on noise. It now measures how much a round's outcomes share
+and counts only what is separate. With a reward that names every act's outcome, it also measures how the acts' outcomes
+move together, such as one act's gain being the other's loss. Nothing to set: a round ends when an entity comes again. In
+the test worlds (40 entities, neither act better) false changes of mind fell from 43-243 a run to 2-7, and a better act
+was still found by every brain. Limits: one correlation stands for every pair of a round, and noise shared from one
+round to the next is not measured. A brain with one entity, or none, decides exactly as before. A brain saved by an
+older release loads, and its old certainty fades as new outcomes arrive (with `n_max` set; without a cap it stays).
+
+One fault of 0.76 is fixed: with several entities in turn, working memory held the act of the entity before, not the
+entity's own.
+
+
 ## 0.76.0.dev1 -- an act that has begun can be stopped (2026-12-28)
 
 Attach a `stop` stream and the brain can cancel an act it has already begun. Attaching it builds the subthalamic nucleus and the
