@@ -5,6 +5,31 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.78.0.dev1 -- Wernicke's and Broca's areas: a brain that learns words and their order (2026-12-30)
+
+Attach a `scene` stream (`attach("scene", n=...)`: three looks, agent, action and patient, each a vector of n) and a
+`heard` stream (three word tokens, integers >= 0) and the brain builds Wernicke's area (organ 41) and Broca's area
+(organ 42). Show a scene and the sentence said about it on the same tick. Wernicke keeps one row per word, the mean of
+the looks it was heard with; Broca counts which role fills each place in the sentence and fixes the word order once it
+has held for 20 sentences. Show a scene without a sentence and the brain names it: attach a `said` stream and it says
+three tokens in the order it learned. Nothing is trained and no language model enters: a word is a token, its meaning
+what was seen when it was heard (the looks can come from any frozen eye). Both areas are islands: nothing else in the
+brain reads them yet. `Brain.mute("language.wernicke")` removes the words, `Brain.mute("language.broca")` the order and
+speech. A tick with no scene or no sentence is nothing heard or seen (both streams are events). On a tick with no scene,
+`said` rests at zeros, which is also a sentence of token 0; read it on the ticks you showed a silent scene. Without the
+two streams nothing changes.
+
+Damage a region in part: `Brain.lesion("language.wernicke", 0.4)` removes 40% of the cells of every word's row,
+`Brain.lesion("language.broca", 0.4)` 40% of the cells Broca reads a role's look through; `seed=` fixes which. The damage
+is saved with the brain. A region that cannot be damaged in part refuses (use `Brain.mute` to remove it whole).
+
+What we tested on this release, the whole brain with a frozen eye trained on labels and no text (32 lives a point): with
+part of either area removed, naming and describing new scenes follow a law computed from the undamaged brain, within 0.02
+at every point where at least a dozen cells are left; the word order (subject-verb-object, subject-object-verb or
+verb-object-subject) is found from the scenes in 91% of lives by 40 sentences at 128 cells and in every life by 80, and in at
+most 1 life of 32 when the scenes are shuffled against the sentences. PREVIEW: islands until a region reads them.
+
+
 ## 0.77.0.dev1 -- many things at once are not many pieces of evidence (2026-12-29)
 
 For a brain that decides for many things in turn (an `entity` stream) and commits to a choice until the evidence is
