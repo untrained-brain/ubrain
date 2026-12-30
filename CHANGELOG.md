@@ -5,6 +5,23 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.79.0.dev1 -- Broca's word order damaged, and understanding a heard sentence (2026-12-30)
+
+Ask how well a heard sentence fits what is seen: on a tick with a `scene` and a `heard` sentence, Broca's area reports
+`fit` (read it as `brain._out["language.broca.fit"]`), the sum over the sentence's places of each heard word's row
+against the look of the role its place carries, taken before the sentence is learned. To test a reversible sentence ("the
+dog chases the cat" or the reverse), copy the brain and show the sentence with each scene; the higher fit is the brain's
+reading. `Brain.lesion("language.broca:order", f)` damages Broca's word order instead of its cells: each place of the
+sentence is lost with probability f, fixed once drawn and saved with the brain. A lost place gives no evidence to
+understanding and, in speech, takes one of the roles the kept places leave free, at random, so one lost place costs
+nothing. `Brain.lesion("<region>:<part>", f)` is the general form; a region refuses a part it does not have.
+
+What we tested on this release (the whole brain, frozen eye trained on labels and no text, 32 new lives a width): speech
+under the order lesion follows a formula from the undamaged brain's own rate, within 0.011 at ten points; the comprehension
+of reversible sentences falls from 98-99% to chance along the undamaged reads of the places that survive, within 0.007 at
+eight; naming is unchanged. Nothing else the brain does changed (seven earlier measurements of the whole rerun, every cell
+identical). PREVIEW: the two areas are still islands.
+
 ## 0.78.0.dev1 -- Wernicke's and Broca's areas: a brain that learns words and their order (2026-12-30)
 
 Attach a `scene` stream (`attach("scene", n=...)`: three looks, agent, action and patient, each a vector of n) and a
