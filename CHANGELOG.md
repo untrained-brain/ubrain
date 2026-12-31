@@ -5,6 +5,37 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.80.0.dev1 -- Wernicke's area reads: the next word from what was read (2026-12-31)
+
+Give the brain text to read: `brain.attach("read", n=4096)` and then one word token a tick, `brain.tick({"read": 17})`
+(an integer below n; token 0 ends a story; the tokens are fixed symbols you assign, no language model). Reading alone
+builds Wernicke's area (organ 41) without Broca's. By day the words are kept; `brain.night()` writes them into count rows
+(one row per context: the words that followed it) and gives every word its list of similar words, the words whose
+followers are most like its own. After a night, at every word read, the area reports the probability it had given that
+word before it arrived, as five taps (`brain.tap("language.wernicke.next_gated")` and the rest):
+
+- `next_counts`: from exact counts and the current story's words;
+- `next_gated`: the same, with the similar words speaking only for followers never read after the word before (the
+  area's answer); `next_gated_sham`: its control, every word given another word's list;
+- `next`, `next_sham`: an earlier design in which the similar words are mixed in everywhere (kept as its record).
+
+What we tested on this release (the whole brain reading children's stories it had not seen, three readings each of
+200 thousand, 1 million and 5 million words, 163 thousand test words; every rule written down before its run): on word
+pairs the brain had never read, the similar words lower the cost of a word by 0.23, 0.30 and 0.36 nats against the
+control at the three sizes; on pairs it had read they cost nothing (within 0.0005 nats of exact counts or better);
+overall the gain is 0.027, 0.018 and 0.009 nats. So the similar words are for words in contexts never read, and that
+share of text shrinks as the brain reads more (11% of words at 200 thousand, 2.5% at 5 million). The whole brain's
+numbers equal the research model's at every word. Reading costs about 0.2 ms a word; reading 5 million words, the night
+after them and 163 thousand test words took 18 minutes.
+
+Nothing else changes: a brain without the `read` stream ticks exactly as in 0.79 (225 recorded tests identical; the
+seven language tests differ only by the five new taps), and the whole-brain sweeps and the buffer, cortex, sequence
+and stop batteries, re-run on this version, give 0.79's values.
+
+What it is not: the count rows and the story's words are kept inside the area in this preview (exact memory; the
+anatomy puts them in cortex and the hippocampus), Broca's area takes no part in reading, and a brain that reads does not
+yet answer questions about what it read. PREVIEW.
+
 ## 0.79.0.dev1 -- Broca's word order damaged, and understanding a heard sentence (2026-12-30)
 
 Ask how well a heard sentence fits what is seen: on a tick with a `scene` and a `heard` sentence, Broca's area reports
