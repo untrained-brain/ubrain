@@ -5,6 +5,52 @@ says what you can do that you could not before, and how. Install a version by na
 `uv add "ubrain==0.51.0.dev1"` (or `pip install --pre ubrain`).
 
 
+## 0.81.0.dev1 -- the motor cortex: a sequence of movements from memory (2027-01-01, not yet published)
+
+The whole brain (`Brain()`) has a new region, `motor.cortex` (organ 33, preview). Inside a sequence of movements that
+is rewarded at its end, it counts the movements made so far and joins that count to the present situation before the
+rest of the brain reads it. So one unchanging signal ("go") can now be answered with several different movements in a
+row, learned by reward like any other choice: nothing to attach, nothing to configure. Before this release the brain
+could make a sequence only when each step had its own cue.
+
+How it decides that it is inside a sequence: it follows every run of acts made in one unchanging situation with no
+outcome between them, and says nothing at first. A run that ends with an outcome is evidence for counting in that
+situation; a run that ends with a change of situation and no outcome (a delay, a cue shown twice) is evidence against.
+The two are kept apart, and the count is spoken only where the first clearly outweighs the second. A sequence is
+counted from about its fourth rewarded trial.
+
+What we tested (24 fresh brains per arm, 600 trials, reward only at the end of a whole correct sequence, score = whole
+sequences right over the last 100 trials; "muted" is `brain.mute("motor.cortex")`; the pass rules were written before
+the run):
+
+| task (4 possible movements) | region intact | region muted |
+|---|---|---|
+| one cued movement | 1.000 | 1.000 |
+| three movements, a cue at each step | 1.000 | 1.000 |
+| four movements with a repeat, a cue at each step | 0.868 | 0.868 |
+| the same cue twice in a row, a cue at each step | 0.833 | 0.833 |
+| three movements from one go signal | 0.917 | 0.019 |
+| four movements with a repeat, from one go signal | 0.898 | 0.002 |
+
+In every task without a sequence from memory the brain with the region equals the brain without it, life for life:
+the cued tasks above, and ordinary tasks of one situation and one act per trial (0.815 and 0.815 with 16 situations,
+0.991 and 0.991 with 4). The working-memory and night-replay tests of 0.80 give the same numbers as on 0.80.
+
+What changes for you:
+
+- Nothing, unless your world has runs of acts in one situation that end in an outcome. There the later acts of the run
+  are learned as steps two, three and so on of that situation.
+- An outcome (a value on the reward stream, whatever its size) ends a run; a world that reports no outcome on failed
+  trials teaches the region only on its successes.
+- At most 16 steps are told apart (`ranks` in the profile); a longer run stays at step 16.
+- Taps: `motor.cortex.step` (the step number, 0 when no sequence is under way) and `motor.cortex.rank` (its code).
+- A brain saved on 0.80 loads: the region is added at rest.
+
+Limits, stated plainly: the region is a preview, with no law of its own measured yet; its evidence is the test above.
+In each of the two from-memory tasks 2 of the 24 brains never learned the sequence (score 0.000; the others near
+1.000); the cause is not yet known. A sequence whose every step is paid is not counted.
+
+
 ## 0.80.0.dev1 -- Wernicke's area reads: the next word from what was read (2026-12-31)
 
 Give the brain text to read: `brain.attach("read", n=4096)` and then one word token a tick, `brain.tick({"read": 17})`
